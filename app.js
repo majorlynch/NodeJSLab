@@ -33,7 +33,7 @@ app.post('/n1/geminichat', async (req, res) => {
     const geminiResponse = await geminiChat(chatPrompt, userHistory, aiHistory);
     res.json(geminiResponse);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ error: err });
   }
 })
 
