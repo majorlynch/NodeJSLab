@@ -7,18 +7,18 @@ const chatGPTApiUrl = 'https://api.openai.com/v1/chat/completions';
 
 //Gemini
 ai = new GoogleGenAI({
-  apiKey: API_KEY_GEMINI,
+  apiKey: process.env.API_KEY_GEMINI,
 });
 
 //DeepSeek
 const deepseekAI = new OpenAI({
   baseURL: 'https://api.deepseek.com',
-  apiKey: API_KEY_DEEPSEEK
+  apiKey: process.env.API_KEY_DEEPSEEK
 });
 
 //Mistral
 try{
-mistralClient = new Mistral({ apiKey: API_KEY_MISTRAL });
+mistralClient = new Mistral({ apiKey: process.env.API_KEY_MISTRAL });
 } catch(e) {
   console.log(e);
 }
@@ -108,7 +108,7 @@ async function deepseekChat(messages) {
 async function chatGPTChat(messages) {
   const headers = {
     'Content-Type': 'application/json',
-    Authorization: `Bearer ${API_KEY_CHATGPT}`,
+    Authorization: `Bearer ${process.env.API_KEY_CHATGPT}`,
   };
 
   const body = {

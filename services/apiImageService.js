@@ -3,7 +3,7 @@ const fs = require('fs');
 
 //Gemini
 //const GeminiAI = new GoogleGenAI({apiKey: API_KEY_GEMINI});
-const chatGPTAI = new OpenAI({ apiKey: API_KEY_CHATGPT });
+const chatGPTAI = new OpenAI({ apiKey: process.env.API_KEY_CHATGPT });
 
 async function chatGPTGenImage(prompt, model) {
   console.log('chatGPTGenImage', prompt);

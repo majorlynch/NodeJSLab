@@ -21,10 +21,10 @@ app.get('/n1/check', function (req, res) {
 
 app.get('/n1/apikey', (req, res) => {
   res.json({
-    API_KEY_GEMINI: API_KEY_GEMINI,
-    API_KEY_DEEPSEEK: API_KEY_DEEPSEEK,
-    API_KEY_MISTRAL: API_KEY_MISTRAL,
-    API_KEY_CHATGPT: API_KEY_CHATGPT })
+    API_KEY_GEMINI: process.env.API_KEY_GEMINI,
+    API_KEY_DEEPSEEK: process.env.API_KEY_DEEPSEEK,
+    API_KEY_MISTRAL: process.env.API_KEY_MISTRAL,
+    API_KEY_CHATGPT: process.env.API_KEY_CHATGPT })
 })
 
 app.post('/n1/geminichat', async (req, res) => {
