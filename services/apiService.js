@@ -1,6 +1,5 @@
 const axios = require('axios');
 const { default: OpenAI } = require('openai');
-const config = require('./../config');
 const { GoogleGenAI } = require('@google/genai');
 const { Mistral } = require('@mistralai/mistralai');
 
@@ -8,18 +7,18 @@ const chatGPTApiUrl = 'https://api.openai.com/v1/chat/completions';
 
 //Gemini
 ai = new GoogleGenAI({
-  apiKey: config.API_KEY_GEMINI,
+  apiKey: API_KEY_GEMINI,
 });
 
 //DeepSeek
 const deepseekAI = new OpenAI({
   baseURL: 'https://api.deepseek.com',
-  apiKey: config.API_KEY_DEEPSEEK
+  apiKey: API_KEY_DEEPSEEK
 });
 
 //Mistral
 try{
-mistralClient = new Mistral({ apiKey: config.API_KEY_MISTRAL });
+mistralClient = new Mistral({ apiKey: API_KEY_MISTRAL });
 } catch(e) {
   console.log(e);
 }
@@ -109,7 +108,7 @@ async function deepseekChat(messages) {
 async function chatGPTChat(messages) {
   const headers = {
     'Content-Type': 'application/json',
-    Authorization: `Bearer ${config.API_KEY_CHATGPT}`,
+    Authorization: `Bearer ${API_KEY_CHATGPT}`,
   };
 
   const body = {

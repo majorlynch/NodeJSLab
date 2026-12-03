@@ -1,10 +1,9 @@
 const { default: OpenAI } = require('openai');
 const fs = require('fs');
-const config = require('./../config');
 
 //Gemini
-//const GeminiAI = new GoogleGenAI({apiKey: config.API_KEY_GEMINI});
-const chatGPTAI = new OpenAI({ apiKey: config.API_KEY_CHATGPT });
+//const GeminiAI = new GoogleGenAI({apiKey: API_KEY_GEMINI});
+const chatGPTAI = new OpenAI({ apiKey: API_KEY_CHATGPT });
 
 async function chatGPTGenImage(prompt, model) {
   console.log('chatGPTGenImage', prompt);

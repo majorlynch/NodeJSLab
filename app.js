@@ -1,6 +1,5 @@
 var express = require('express');
 const cors = require('cors');
-const config = require('./config');
 const { geminiChat, mistralChat, deepseekChat, chatGPTChat } = require('./services/apiService');
 const { chatGPTGenImage } = require('./services/apiImageService');
 
@@ -22,10 +21,10 @@ app.get('/n1/check', function (req, res) {
 
 app.get('/n1/apikey', (req, res) => {
   res.json({
-    API_KEY_GEMINI: config.API_KEY_GEMINI,
-    API_KEY_DEEPSEEK: config.API_KEY_DEEPSEEK,
-    API_KEY_MISTRAL: config.API_KEY_MISTRAL,
-    API_KEY_CHATGPT: config.API_KEY_CHATGPT })
+    API_KEY_GEMINI: API_KEY_GEMINI,
+    API_KEY_DEEPSEEK: API_KEY_DEEPSEEK,
+    API_KEY_MISTRAL: API_KEY_MISTRAL,
+    API_KEY_CHATGPT: API_KEY_CHATGPT })
 })
 
 app.post('/n1/geminichat', async (req, res) => {
