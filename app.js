@@ -1,6 +1,5 @@
 const express = require('express');
 const cors = require('cors');
-require('dotenv').config();
 const { geminiChat, mistralChat, deepseekChat, chatGPTChat } = require('./services/apiService');
 const { chatGPTGenImage } = require('./services/apiImageService');
 
@@ -8,7 +7,7 @@ const port = process.env.PORT || 3000;
 
 const app = express();
 
-window.APP_CONFIG = {
+global.config = {
   API_KEY_GEMINI: process.env.API_KEY_GEMINI,
   API_KEY_DEEPSEEK: process.env.API_KEY_DEEPSEEK,
   API_KEY_MISTRAL: process.env.API_KEY_MISTRAL,
