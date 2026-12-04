@@ -7,10 +7,11 @@ const port = process.env.PORT || 3000;
 
 const app = express();
 
-process.env.API_KEY_GEMINI
-
 window.APP_CONFIG = {
-   API_KEY_GEMINI: process.env.API_KEY_GEMINI
+  API_KEY_GEMINI: process.env.API_KEY_GEMINI,
+  API_KEY_DEEPSEEK: process.env.API_KEY_DEEPSEEK,
+  API_KEY_MISTRAL: process.env.API_KEY_MISTRAL,
+  API_KEY_CHATGPT: process.env.API_KEY_CHATGPT
 };
 
 
