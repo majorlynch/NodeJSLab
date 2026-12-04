@@ -7,7 +7,7 @@ const chatGPTApiUrl = 'https://api.openai.com/v1/chat/completions';
 
 //Gemini
 ai = new GoogleGenAI({
-  apiKey: process.env.API_KEY_GEMINI,
+  apiKey: global.config.API_KEY_GEMINI,
 });
 
 //DeepSeek
@@ -24,8 +24,8 @@ mistralClient = new Mistral({ apiKey: process.env.API_KEY_MISTRAL });
 }
 
 async function geminiChat(chatPrompt, userHistory, aiHistory) {
-  console.log("API Key exists:", !!process.env.API_KEY_GEMINI);
-  console.log("process.env.GEMINI_API_KEY:", process.env.API_KEY_GEMINI);
+  console.log("API Key exists:", !!global.config.API_KEY_GEMINI);
+  console.log("process.env.GEMINI_API_KEY:", global.config.API_KEY_GEMINI);
   try {
     if (!this.ai) {
       console.log('Gemini ai not set');
