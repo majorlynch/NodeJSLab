@@ -32,7 +32,7 @@ async function geminiChat(chatPrompt, userHistory, aiHistory) {
       return '';
     }
     const chat = ai.chats.create({
-      model: 'gemini-2.0-flash',
+      model: 'gemini-3.8-flash',
       history: [
         {
           role: 'user',
@@ -53,8 +53,8 @@ async function geminiChat(chatPrompt, userHistory, aiHistory) {
   } catch (err) {
     throw {
       status: 500,
-      message: err,
-      temp: process.env.GEMINI_API_KEY
+      message: err +
+       process.env.GEMINI_API_KEY
     }
   }
 }

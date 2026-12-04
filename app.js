@@ -7,6 +7,8 @@ const { chatGPTGenImage } = require('./services/apiImageService');
 const port = process.env.PORT || 3000;
 
 const app = express();
+
+
 /*
 global.config = {
   API_KEY_GEMINI: process.env.API_KEY_GEMINI,
@@ -22,6 +24,8 @@ app.use(cors({
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
+
+app.use(express.json());
 
 app.get('/n1/check', function (req, res) {
   res.json({ message: "hello there" }) 
