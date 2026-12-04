@@ -24,6 +24,8 @@ mistralClient = new Mistral({ apiKey: process.env.API_KEY_MISTRAL });
 }
 
 async function geminiChat(chatPrompt, userHistory, aiHistory) {
+  console.log("API Key exists:", !!process.env.GEMINI_API_KEY);
+  console.log("process.env.GEMINI_API_KEY:", !!process.env.GEMINI_API_KEY);
   try {
     if (!this.ai) {
       console.log('Gemini ai not set');
