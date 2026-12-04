@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+require('dotenv').config();
 const { geminiChat, mistralChat, deepseekChat, chatGPTChat } = require('./services/apiService');
 const { chatGPTGenImage } = require('./services/apiImageService');
 
