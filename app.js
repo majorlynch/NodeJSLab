@@ -1,13 +1,18 @@
-var express = require('express');
+const express = require('express');
 const cors = require('cors');
 const { geminiChat, mistralChat, deepseekChat, chatGPTChat } = require('./services/apiService');
 const { chatGPTGenImage } = require('./services/apiImageService');
 
 const port = process.env.PORT || 3000;
 
-var app = express();
+const app = express();
 
-app.use(express.json());
+process.env.API_KEY_GEMINI
+
+window.APP_CONFIG = {
+   API_KEY_GEMINI: process.env.API_KEY_GEMINI
+};
+
 
 app.use(cors({
   origin: '*', // Allow all origins
