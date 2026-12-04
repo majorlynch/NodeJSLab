@@ -1,20 +1,22 @@
 const express = require('express');
 const cors = require('cors');
+require('dotenv').config();
 const { geminiChat, mistralChat, deepseekChat, chatGPTChat } = require('./services/apiService');
 const { chatGPTGenImage } = require('./services/apiImageService');
 
 const port = process.env.PORT || 3000;
 
 const app = express();
-
+/*
 global.config = {
   API_KEY_GEMINI: process.env.API_KEY_GEMINI,
   API_KEY_DEEPSEEK: process.env.API_KEY_DEEPSEEK,
   API_KEY_MISTRAL: process.env.API_KEY_MISTRAL,
   API_KEY_CHATGPT: process.env.API_KEY_CHATGPT
 };
+*/
 
-
+console.log('API_KEY_GEMINI:', process.env.API_KEY_GEMINI);
 app.use(cors({
   origin: '*', // Allow all origins
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
