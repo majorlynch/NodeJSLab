@@ -93,13 +93,32 @@ app.post('/n1/chatgptchat', async (req, res) => {
 });
 
 app.post('/n1/chatgptgenimage', async (req, res) => {
-  const { prompt, model } = req.body;
   try {
-    const gptResponse = await chatGPTGenImage(prompt, model);
-    res.json(gptResponse);
-  } catch (err) {
+    const { prompt, model } = req.body;
+  /*
+  */
+ // Step 1: Generate image prompt
+    const promptResponse = await openai.responses.create({
+      model: "gpt-6-luna",
+      input: "prompt"
+    });
+
+// Step 2: Generate image
+    const imageResponse = await openai.images.generate({
+      model: model,
+      prompt: promptResponse.output_text
+    });
+    res.json(imageResponse);
+    } catch (err) {
     res.status(500).json({ error: err.message });
-  }
+    }
+
+  // try {
+  //   const gptResponse = await chatGPTGenImage(prompt, model);
+  //   res.json(gptResponse);
+  // } catch (err) {
+  //   res.status(500).json({ error: err.message });
+  //}
 });
 
 
