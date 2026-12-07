@@ -3,6 +3,7 @@ const cors = require('cors');
 require('dotenv').config();
 const { geminiChat, mistralChat, deepseekChat, chatGPTChat } = require('./services/apiService');
 const { chatGPTGenImage } = require('./services/apiImageService');
+const { submitContact } = require('./services/emailService');
 
 const port = process.env.PORT || 3000;
 
@@ -49,6 +50,8 @@ app.post('/n1/geminichat', async (req, res) => {
   }
 })
 
+app.post("/api/email", submitContact);
+
 /*
 app.post('/n1/geminiimageread', async (req, res) => {
   const { imageContent, prompt } = req.body;
@@ -93,32 +96,13 @@ app.post('/n1/chatgptchat', async (req, res) => {
 });
 
 app.post('/n1/chatgptgenimage', async (req, res) => {
+  const { prompt, model } = req.body;
   try {
-    const { prompt, model } = req.body;
-  /*
-  */
- // Step 1: Generate image prompt
-    const promptResponse = await openai.responses.create({
-      model: "gpt-6-luna",
-      input: "prompt"
-    });
-
-// Step 2: Generate image
-    const imageResponse = await openai.images.generate({
-      model: model,
-      prompt: promptResponse.output_text
-    });
-    res.json(imageResponse);
-    } catch (err) {
+    const gptResponse = await chatGPTGenImage(prompt, model);
+    res.json(gptResponse);
+  } catch (err) {
     res.status(500).json({ error: err.message });
-    }
-
-  // try {
-  //   const gptResponse = await chatGPTGenImage(prompt, model);
-  //   res.json(gptResponse);
-  // } catch (err) {
-  //   res.status(500).json({ error: err.message });
-  //}
+  }
 });
 
 
