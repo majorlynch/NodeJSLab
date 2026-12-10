@@ -32,6 +32,8 @@ console.log("Processing contact:", contact);
 }
 
 async function sendContactEmail(contact) {
+    console.log("sendContactEmail contact:", contact);
+    try {
     await transporter.sendMail({
         from: process.env.EMAIL_USER,
         to: contact.email,
@@ -44,6 +46,10 @@ async function sendContactEmail(contact) {
             Message: ${contact.message}
             `
     });
+    } catch(err) {
+        console.error(err);
+        res.status(500).json({ error: err });
+    }     
 }
 
 module.exports = { submitContact, processContact, sendContactEmail };
