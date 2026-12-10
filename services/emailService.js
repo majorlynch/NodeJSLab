@@ -33,7 +33,7 @@ async function sendContactEmail(contact) {
     await transporter.sendMail({
         from: process.env.EMAIL_USER,
         to: contact.email,
-        subject: "mabycyconor.com Email Contact Form",
+        subject: "mabebyconor.com Email Contact Form",
         text: `
             Name: ${contact.name}
             Company: ${contact.company}
