@@ -13,6 +13,8 @@ const transporter = nodemailer.createTransport({
 async function submitContact(req, res) {
     try {
         await processContact(req.body);
+        res.status(200).json({ message: 'Contact form submitted successfully.' });
+
     } catch(err) {
         console.error(err);
         res.status(500).json({ error: 'An error occurred while processing the contact form.' });
