@@ -6,7 +6,7 @@ const { Mistral } = require('@mistralai/mistralai');
 const chatGPTApiUrl = 'https://api.openai.com/v1/chat/completions';
 
 //Gemini
-ai = new GoogleGenAI({
+const ai = new GoogleGenAI({
   apiKey: process.env.API_KEY_GEMINI,
 });
 
@@ -24,10 +24,8 @@ mistralClient = new Mistral({ apiKey: process.env.API_KEY_MISTRAL });
 }
 
 async function geminiChat(chatPrompt, userHistory, aiHistory) {
-  console.log("API Key exists:", !!process.env.API_KEY_GEMINI);
-  console.log("process.env.GEMINI_API_KEY:", process.env.API_KEY_GEMINI);
   try {
-    if (!this.ai) {
+    if (!ai) {
       console.log('Gemini ai not set');
       return '';
     }
@@ -69,7 +67,7 @@ async function mistralChat(messages) {
 
     let response = '';
     const result = await mistralClient.chat.stream({
-      model: "mistral-large-latest",
+      model: "glm-5.2",
       messages,
     });
 

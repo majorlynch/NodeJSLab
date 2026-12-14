@@ -9,17 +9,6 @@ const port = process.env.PORT || 3000;
 
 const app = express();
 
-
-/*
-global.config = {
-  API_KEY_GEMINI: process.env.API_KEY_GEMINI,
-  API_KEY_DEEPSEEK: process.env.API_KEY_DEEPSEEK,
-  API_KEY_MISTRAL: process.env.API_KEY_MISTRAL,
-  API_KEY_CHATGPT: process.env.API_KEY_CHATGPT
-};
-*/
-
-console.log('API_KEY_GEMINI:', process.env.API_KEY_GEMINI);
 app.use(cors({
   origin: '*', // Allow all origins
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
@@ -28,19 +17,16 @@ app.use(cors({
 
 app.use(express.json());
 
-app.get('/n1/check', function (req, res) {
+app.get('/api/check', function (req, res) {
   res.json({ message: "hello there" }) 
 });
 
-app.get('/n1/apikey', (req, res) => {
+app.get('/api/geminikey', (req, res) => {
   res.json({
-    API_KEY_GEMINI: process.env.API_KEY_GEMINI,
-    API_KEY_DEEPSEEK: process.env.API_KEY_DEEPSEEK,
-    API_KEY_MISTRAL: process.env.API_KEY_MISTRAL,
-    API_KEY_CHATGPT: process.env.API_KEY_CHATGPT })
+    API_KEY_GEMINI: process.env.API_KEY_GEMINI})
 })
 
-app.post('/n1/geminichat', async (req, res) => {
+app.post('/api/geminichat', async (req, res) => {
   const { chatPrompt, userHistory, aiHistory } = req.body;
   try {
     const geminiResponse = await geminiChat(chatPrompt, userHistory, aiHistory);
@@ -52,20 +38,8 @@ app.post('/n1/geminichat', async (req, res) => {
 
 app.post("/api/email", submitContact);
 
-/*
-app.post('/n1/geminiimageread', async (req, res) => {
-  const { imageContent, prompt } = req.body;
-  try {
-    const geminiResponse = await geminiImageRead(imageContent, prompt);
-    res.json(geminiResponse);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-})
-*/
 
-
-app.post('/n1/deepseekchat', async (req, res) => {
+app.post('/api/deepseekchat', async (req, res) => {
   const { messages } = req.body;
   try {
     const deepSeekResponse = await deepseekChat(messages);
@@ -75,7 +49,7 @@ app.post('/n1/deepseekchat', async (req, res) => {
   }
 });
 
-app.post('/n1/mistralchat', async (req, res) => {
+app.post('/api/mistralchat', async (req, res) => {
   const { messages } = req.body;
   try {
     const gptResponse = await mistralChat(messages);
@@ -85,7 +59,7 @@ app.post('/n1/mistralchat', async (req, res) => {
   }
 })
 
-app.post('/n1/chatgptchat', async (req, res) => {
+app.post('/api/chatgptchat', async (req, res) => {
   const { messages } = req.body;
   try {
     const gptResponse = await chatGPTChat(messages);
@@ -95,7 +69,7 @@ app.post('/n1/chatgptchat', async (req, res) => {
   }
 });
 
-app.post('/n1/chatgptgenimage', async (req, res) => {
+app.post('/api/chatgptgenimage', async (req, res) => {
   const { prompt, model } = req.body;
   try {
     const gptResponse = await chatGPTGenImage(prompt, model);

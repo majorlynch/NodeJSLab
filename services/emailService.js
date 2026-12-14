@@ -23,7 +23,6 @@ async function submitContact(req, res) {
 
 
 async function processContact(contact) {
-console.log("Processing contact:", contact);
     if (!contact.email) {
         throw new Error("Email required");
     }
@@ -32,7 +31,6 @@ console.log("Processing contact:", contact);
 }
 
 async function sendContactEmail(contact) {
-    console.log("sendContactEmail contact:", contact);
     try {
     await transporter.sendMail({
         from: process.env.EMAIL_USER,
@@ -47,8 +45,7 @@ async function sendContactEmail(contact) {
             `
     });
     } catch(err) {
-        console.error(err);
-        res.status(500).json({ error: err });
+        throw new Error(err);
     }     
 }
 

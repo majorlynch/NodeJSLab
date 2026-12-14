@@ -6,7 +6,6 @@ const fs = require('fs');
 const chatGPTAI = new OpenAI({ apiKey: process.env.API_KEY_CHATGPT });
 
 async function chatGPTGenImage(prompt, model) {
-  console.log('chatGPTGenImage', prompt);
 
   try {
     const response = await chatGPTAI.images.generate({
@@ -38,55 +37,5 @@ async function chatGPTGenImage(prompt, model) {
     return null;
   }
 }
-/*
-async function geminiImageRead(imageContent, prompt) {
-  try {
-    if (!this.GeminiAI) {
-      return {
-        status: 500,
-        success: false,
-        message: 'Gemini AI not set',
-        response: null
-      };
-    }
 
-    const response = await this.GeminiAI.models.generateContent({
-      model: "gemini-2.0-flash",
-      contents: [
-        createUserContent([
-          prompt,
-          createPartFromBase64(imageContent, 'image/png'),
-        ]),
-      ]
-    });
-
-    const text = response.candidates?.[0]?.content?.parts?.[0]?.text;
-
-    if (!text) {
-      return {
-        status: 204,
-        success: false,
-        message: 'No content returned from Gemini',
-        response: null
-      };
-    }
-
-    return {
-      status: 200,
-      success: true,
-      message: 'Content generated successfully',
-      response: text
-    };
-
-  } catch (error) {
-    console.error('Error in geminiImageRead:', error);
-    return {
-      status: 500,
-      success: false,
-      message: 'Internal server error',
-      error: error.message
-    };
-  }
-}
-*/
 module.exports = { chatGPTGenImage}
